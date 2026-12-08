@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Baloo_2, Mukta } from 'next/font/google'
 import './globals.css'
+import { LanguageProvider } from '@/components/language-provider'
 
 const baloo = Baloo_2({
   subsets: ['devanagari', 'latin'],
@@ -43,7 +44,7 @@ export default function RootLayout({
   return (
     <html lang="mr" className={`${baloo.variable} ${mukta.variable} bg-background`}>
       <body className="font-sans antialiased">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
